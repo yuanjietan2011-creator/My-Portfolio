@@ -1,11 +1,16 @@
-<div align="center">
+# SP EAE Student Portfolio
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+A clean, static portfolio website built for GitHub Pages to showcase 3D projects, coding projects, and Raspberry Pi 4 hardware experiments for Singapore Polytechnic Early Admissions Exercise (EAE).
 
-  <h1>Built with AI Studio</h2>
+## How to Customize
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+1. Open `src/data/portfolio.ts`.
+2. Update `PROFILE` with your real name, email, and GitHub URL.
+3. Replace or add your own project screenshots in `src/assets/images/` and update the `PROJECTS` array with your real project links and descriptions.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Publishing on GitHub Pages
 
-</div>
+1. Push this repository to GitHub on the `main` branch.
+2. In your GitHub repository, go to **Settings → Pages**.
+3. Under **Build and deployment → Source**, choose **GitHub Actions**.
+4. The included workflow in `.github/workflows/deploy.yml` will build and publish the site automatically.
