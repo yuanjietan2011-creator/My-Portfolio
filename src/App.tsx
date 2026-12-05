@@ -116,18 +116,10 @@ export default function App() {
     setSelectedProject(project);
   };
 
-  const handleOpenGalleryPhoto = (index: number) => {
-    // Indices 0..2 belong to the 3D-Printed Phone Holder; index 3 belongs to the Shower Holder
-    if (index < 3) {
-      const phoneProject = PROJECTS.find((p) => p.id === '3d-phone-holder');
-      if (phoneProject) {
-        handleOpenProject(phoneProject, index);
-      }
-    } else {
-      const showerProject = PROJECTS.find((p) => p.id === '3d-shower-holder');
-      if (showerProject) {
-        handleOpenProject(showerProject, 0);
-      }
+  const handleOpenGalleryPhoto = (projectId: string, photoIndex: number) => {
+    const found = PROJECTS.find((p) => p.id === projectId);
+    if (found) {
+      handleOpenProject(found, photoIndex);
     }
   };
 
@@ -300,28 +292,30 @@ export default function App() {
                     3D Print Photos
                   </h3>
                   <p className="text-sm text-zinc-600">
-                    Three angles of my printed phone holder and the shampoo holder installed in the
-                    shower room.
+                    Three angles of the phone holder, two views of the shower shampoo holder, and
+                    two photos of the replacement toilet flush button.
                   </p>
                 </div>
 
                 <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
-                  {PRINT_GALLERY.map((photo, index) => (
+                  {PRINT_GALLERY.map((item) => (
                     <button
-                      key={photo.src}
+                      key={item.photo.src}
                       type="button"
-                      onClick={() => handleOpenGalleryPhoto(index)}
+                      onClick={() => handleOpenGalleryPhoto(item.projectId, item.photoIndex)}
                       className="group overflow-hidden rounded-xl border border-zinc-200 bg-white text-left transition-shadow duration-150 hover:shadow-sm focus-visible:outline-2 focus-visible:outline-blue-600"
                     >
                       <div className="aspect-[4/3] w-full overflow-hidden bg-zinc-100">
                         <img
-                          src={photo.src}
-                          alt={photo.alt}
+                          src={item.photo.src}
+                          alt={item.photo.alt}
                           referrerPolicy="no-referrer"
                           className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                         />
                       </div>
-                      <p className="p-3 text-xs leading-snug text-zinc-600">{photo.caption}</p>
+                      <p className="p-3 text-xs leading-snug text-zinc-600">
+                        {item.photo.caption}
+                      </p>
                     </button>
                   ))}
                 </div>

@@ -8,6 +8,12 @@ export interface ProjectPhoto {
   caption: string;
 }
 
+export interface ProjectGalleryEntry {
+  projectId: string;
+  photoIndex: number;
+  photo: ProjectPhoto;
+}
+
 export interface ProjectItem {
   id: string;
   title: string;
@@ -62,11 +68,31 @@ const PHONE_HOLDER_PHOTOS: ProjectPhoto[] = [
   },
 ];
 
-const SHOWER_HOLDER_PHOTO: ProjectPhoto = {
-  src: './assets/aistudio/WhatsApp_Image_2026-12-04_at_11.13.57_AM_bbb56cc3.jpeg',
-  alt: '3D-printed black shower shampoo tray with drainage grid and center circular opening mounted on a metal shower rail',
-  caption: 'Shower shampoo & bottle holder — grid tray mounted on bathroom rail',
-};
+const SHOWER_HOLDER_PHOTOS: ProjectPhoto[] = [
+  {
+    src: './assets/aistudio/WhatsApp_Image_2026-12-05_at_9.35.57_AM__1__e89e8d92.jpeg',
+    alt: '3D-printed black shower shampoo tray holding three pump bottles in the shower room',
+    caption: 'Shower shampoo holder — holding three full pump bottles on the rail',
+  },
+  {
+    src: './assets/aistudio/WhatsApp_Image_2026-12-05_at_9.35.57_AM__2__8b329c00.jpeg',
+    alt: '3D-printed black shower shampoo tray front view showing two square drainage grids and center hole',
+    caption: 'Shower shampoo holder — drainage grid layout and center opening',
+  },
+];
+
+const TOILET_FLUSH_PHOTOS: ProjectPhoto[] = [
+  {
+    src: './assets/aistudio/WhatsApp_Image_2026-12-05_at_9.35.57_AM_e651568d.jpeg',
+    alt: '3D-printed grey toilet flush button installed inside the chrome cistern ring',
+    caption: 'Toilet flush button — printed cap installed inside the chrome bezel',
+  },
+  {
+    src: './assets/aistudio/WhatsApp_Image_2026-12-05_at_9.35.56_AM_f10add10.jpeg',
+    alt: 'Underside of the 3D-printed grey toilet flush button showing the stem sleeve next to the cistern pin',
+    caption: 'Toilet flush button — hollow stem underside next to the cistern pin',
+  },
+];
 
 export const VALEBOUND_SCREENSHOTS: ProjectPhoto[] = [
   {
@@ -112,20 +138,29 @@ const ECOCYCLE_SCREENSHOTS: ProjectPhoto[] = [
   },
 ];
 
-export const CLASS_PROJECT_SCREENSHOTS: {
-  projectId: string;
-  photoIndex: number;
-  photo: ProjectPhoto;
-}[] = [
+export const CLASS_PROJECT_SCREENSHOTS: ProjectGalleryEntry[] = [
   { projectId: '3h-via', photoIndex: 0, photo: THREE_HVIA_SCREENSHOTS[0] },
   { projectId: '3h-via', photoIndex: 1, photo: THREE_HVIA_SCREENSHOTS[1] },
   { projectId: 'ecocycle-sg', photoIndex: 0, photo: ECOCYCLE_SCREENSHOTS[0] },
   { projectId: 'ecocycle-sg', photoIndex: 1, photo: ECOCYCLE_SCREENSHOTS[1] },
 ];
 
-export const PRINT_GALLERY: ProjectPhoto[] = [
-  ...PHONE_HOLDER_PHOTOS,
-  SHOWER_HOLDER_PHOTO,
+export const PRINT_GALLERY: ProjectGalleryEntry[] = [
+  ...PHONE_HOLDER_PHOTOS.map((photo, photoIndex) => ({
+    projectId: '3d-phone-holder',
+    photoIndex,
+    photo,
+  })),
+  ...SHOWER_HOLDER_PHOTOS.map((photo, photoIndex) => ({
+    projectId: '3d-shower-holder',
+    photoIndex,
+    photo,
+  })),
+  ...TOILET_FLUSH_PHOTOS.map((photo, photoIndex) => ({
+    projectId: '3d-toilet-flush',
+    photoIndex,
+    photo,
+  })),
 ];
 
 export const PROFILE = {
@@ -135,7 +170,7 @@ export const PROFILE = {
   kicker: 'Tan Yuan Jie · River Valley High School · SP EAE',
   headline: 'Building things in 3D, code, and Linux systems.',
   intro:
-    'I am Tan Yuan Jie, a student from River Valley High School applying to Singapore Polytechnic through EAE. Outside school, I 3D-print practical designs, build web apps and games—including Valebound, 3H VIA, and EcoCycle SG—and run a local monerod node and P2Pool mini server on my Raspberry Pi 4.',
+    'I am Tan Yuan Jie, a student from River Valley High School applying to Singapore Polytechnic through EAE. Outside school, I 3D-print practical parts and repairs at home, build web apps and games—including Valebound, 3H VIA, and EcoCycle SG—and run a local monerod node and P2Pool mini server on my Raspberry Pi 4.',
   email: 'tan_yuan_jie@students.edu.sg',
   githubUrl: 'https://github.com/yuanjietan2011-creator',
   heroImage: pi4DeskSetupImg,
@@ -148,7 +183,7 @@ export const FOCUS_AREAS = [
     index: '01.',
     title: '3D Design & Printing',
     description:
-      'Modeling practical everyday objects—like a desk phone stand and a drained shower shampoo tray—and printing them.',
+      'Modeling practical parts and household fixes—like a desk phone stand, shower shampoo tray, and replacement toilet flush button.',
   },
   {
     index: '02.',
@@ -270,19 +305,41 @@ export const PROJECTS: ProjectItem[] = [
     year: '2026',
     photoLabelPrefix: 'Photo',
     summary:
-      'A two-section shower tray with a square drainage grid and center circular slot, sized to fit onto a bathroom rail.',
-    image: SHOWER_HOLDER_PHOTO.src,
-    imageAlt: SHOWER_HOLDER_PHOTO.alt,
-    gallery: [SHOWER_HOLDER_PHOTO],
+      'A two-section shower tray with a square drainage grid and center circular slot, sized to fit onto a bathroom rail and hold multiple shampoo bottles.',
+    image: SHOWER_HOLDER_PHOTOS[0].src,
+    imageAlt: SHOWER_HOLDER_PHOTOS[0].alt,
+    gallery: SHOWER_HOLDER_PHOTOS,
     whatIDid: [
       'Measured the existing metal shower rail so the tray could sit securely above the hanging cleaning brushes.',
-      'Built two recessed compartments with square drainage holes so water drains cleanly instead of pooling under shampoo bottles.',
-      'Included a circular cutout in the middle bridge for holding an extra item or bottle neck.',
+      'Built two recessed compartments with square drainage holes so water drains cleanly under full-sized shampoo and body foam bottles.',
+      'Included a circular cutout in the middle bridge and tested it in daily use holding three pump bottles.',
     ],
     whatILearned:
-      'Designing for a wet bathroom environment requires thinking about drainage, wall clearance, and fitting around hardware that already exists.',
+      'Designing for a wet bathroom environment requires thinking about load weight, drainage cutouts, and fitting around hardware that already exists.',
     honestNote:
-      'Daily shower use leaves soap residue on textured surfaces, which taught me why smooth chamfers and wide grid openings make parts easier to rinse.',
+      'Testing it loaded with heavy pump bottles proved the rail mount and tray walls were rigid enough for everyday use.',
+  },
+  {
+    id: '3d-toilet-flush',
+    title: '3D-Printed Toilet Flush Button',
+    category: '3D',
+    tools: ['3D Modeling', '3D Printing', 'Functional Repair'],
+    year: '2026',
+    photoLabelPrefix: 'Photo',
+    summary:
+      'A replacement circular flush button modeled and 3D-printed with an inner hollow stem sleeve to fit directly onto the cistern actuator rod.',
+    image: TOILET_FLUSH_PHOTOS[0].src,
+    imageAlt: TOILET_FLUSH_PHOTOS[0].alt,
+    gallery: TOILET_FLUSH_PHOTOS,
+    whatIDid: [
+      'Measured the chrome bezel opening and the diameter of the exposed white plastic actuator rod.',
+      'Modeled a circular cap with a hollow cylindrical sleeve on the underside so it slides onto the rod without wobbling.',
+      'Printed the part in grey filament and fitted it smoothly into the chrome ring.',
+    ],
+    whatILearned:
+      'Printing functional household repairs depends on getting tight mechanical tolerances right—just a fraction of a millimeter decides whether the button slides freely or binds.',
+    honestNote:
+      'A simple 3D-printed replacement part fixed the cistern button directly instead of replacing the entire flush assembly.',
   },
   {
     id: 'pi4-p2pool-server',
